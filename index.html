@@ -307,8 +307,8 @@ h1 {
   padding: .42rem .6rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, .06);
-  border: 1px solid rgba(255, 255, 255, .10);
-  color: rgba(255, 255, 255, .86);
+  border: 1px solid var(--border);
+  color: var(--txt);
   letter-spacing: .01em;
   user-select: none;
 }
@@ -706,7 +706,7 @@ section[aria-label="Galería del proyecto"] .big {
   }
 }
 @media (max-width: 520px) {
-  #repo {
+  #repo, #demo {
     width: 100%;
   }
 }
@@ -719,6 +719,10 @@ section[aria-label="Galería del proyecto"] .big {
     scroll-behavior: auto !important;
   }
 }
+.m-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn[hidden]{display:none}
+#repo.sec{background:transparent;color:var(--txt);border:1px solid var(--border);box-shadow:none}
+.sec:hover{transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -731,13 +735,13 @@ section[aria-label="Galería del proyecto"] .big {
 <section id="contacto" class="reveal"><div class="container"><h2 class="h2">Contacto</h2><p class="sec-lead">Escribime desde este formulario.</p><article class="panel"><form id="contactForm" class="form" novalidate><div class="f"><label for="name">Nombre</label><input id="name" name="name" type="text" autocomplete="name" required /></div><div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required /></div><div class="f"><label for="message">Mensaje</label><textarea id="message" name="message" required></textarea></div><button class="btn pri" type="submit">Enviar mensaje</button><p id="status" class="status" role="status" aria-live="polite"></p></form></article></div></section>
 </main>
 <footer><div class="container">© <span id="year"></span> Mateo Gomez. Portfolio académico.</div></footer>
-<div id="overlay" class="ov" aria-hidden="true"><aside class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1"><div class="mh"><h3 id="mTitle">Detalle del proyecto</h3><button id="close" class="x" type="button" aria-label="Cerrar panel">×</button></div><div class="mb"><div class="big m-hero"><img id="main" src="" alt="Imagen principal" /></div><div id="desc" class="desc m-desc"></div><div class="sep"></div><section class="stack-block m-stack-wrap" aria-label="Tecnologías usadas"><h4 class="stack-title m-subtitle">Tecnologías usadas</h4><div id="mStack" class="chips m-stack"></div></section><section class="m-features"><h3 class="m-subtitle">Características</h3><ul class="m-bullets" id="mFeatures"></ul></section><section class="m-meta"><h3 class="m-subtitle">Ficha rápida</h3><dl class="m-dl" id="mMeta"></dl></section><div class="sep"></div><section aria-label="Galería del proyecto"><div class="big"><img id="gMain" src="" alt="Galería" loading="lazy" /></div><div class="m-cap" id="mCap"></div><div id="thumbs" class="thumbs"></div></section><a id="repo" class="btn pri" target="_blank" rel="noopener noreferrer" href="#">Ver repositorio</a></div></aside></div>
+<div id="overlay" class="ov" aria-hidden="true"><aside class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1"><div class="mh"><h3 id="mTitle">Detalle del proyecto</h3><button id="close" class="x" type="button" aria-label="Cerrar panel">×</button></div><div class="mb"><div class="big m-hero"><img id="main" src="" alt="Imagen principal" /></div><div id="desc" class="desc m-desc"></div><div class="sep"></div><section class="stack-block m-stack-wrap" aria-label="Tecnologías usadas"><h4 class="stack-title m-subtitle">Tecnologías usadas</h4><div id="mStack" class="chips m-stack"></div></section><section class="m-features"><h3 class="m-subtitle">Características</h3><ul class="m-bullets" id="mFeatures"></ul></section><section class="m-meta"><h3 class="m-subtitle">Ficha rápida</h3><dl class="m-dl" id="mMeta"></dl></section><div class="sep"></div><section aria-label="Galería del proyecto"><div class="big"><img id="gMain" src="" alt="Galería" loading="lazy" /></div><div class="m-cap" id="mCap"></div><div id="thumbs" class="thumbs"></div></section><div class="m-actions"><a id="demo" class="btn pri" target="_blank" rel="noopener noreferrer" href="#" hidden>Ver demo</a><a id="repo" class="btn" target="_blank" rel="noopener noreferrer" href="#">Ver repositorio</a></div></div></aside></div>
 <script>
 // =========================
 // 1) CONFIG / CONSTANTS
 // =========================
 const USER_EMAIL = "mateogomez3521@gmail.com";
-const skills = ["HTML", "CSS", "JavaScript", "Python", "Flask", "MySQL", "Flutter", "Dart", "Node.js", "Pandas"];
+const skills = ["Python", "JavaScript", "React", "Flask", "SQLAlchemy", "MySQL", "Flutter", "Dart", "OpenCV", "Pygame", "HTML", "CSS", "pytest", "Git"];
 let lastFocus = null;
 let manualTheme = null;
 
@@ -746,23 +750,114 @@ let manualTheme = null;
 // =========================
 const projects = [
   {
+    id: "asisto",
+    title: "AsisTO",
+    shortDescription: "Gestión de pacientes, sesiones e informes con IA para terapia ocupacional.",
+    tags: ["Full stack", "Salud", "IA"],
+    longDescription: [
+      "Sistema que reemplaza el cuaderno de papel de una terapeuta ocupacional: agenda semanal, pacientes, objetivos, evolución sesión por sesión e informes mensuales, semestrales y PTI. La IA arma un borrador desde las evoluciones y la terapeuta lo revisa antes de publicarlo.",
+      "Lo desarrollé en seis entregas para la Práctica Profesionalizante III, a partir de un relevamiento con una terapeuta en ejercicio."
+    ],
+    stack: ["React", "Material UI", "Flask", "SQLAlchemy", "MySQL", "JWT"],
+    features: [
+      "Cinco roles (terapeuta, RRHH, admin, familiar y paciente) con permisos validados en el servidor",
+      "Reglas de negocio en la base: triggers, procedimientos y restricciones",
+      "Informes con IA, revisión humana, historial y PDF",
+      "Portal para familiares y pacientes",
+      "Seguridad para datos de salud: cookie HttpOnly, CSRF, bloqueo por intentos, auditoría de accesos",
+      "Tests de base de datos, backend y frontend"
+    ],
+    meta: [["Tipo", "Aplicación web"], ["Rol", "Desarrollo full stack"], ["Estado", "Completo (6 entregas)"], ["Año", "2026"]],
+    repoUrl: "https://github.com/Hutchy147/asisTO",
+    images: ["images/asisto/ficha.png", "images/asisto/panel.png", "images/asisto/informes.png"],
+    captions: ["Ficha del paciente y sus objetivos", "Panel del día", "Control mensual de informes"]
+  },
+  {
+    id: "como-llego",
+    title: "¿Cómo llego?",
+    shortDescription: "App de reparto: ordena el recorrido más rápido entre varias paradas y guía con GPS.",
+    tags: ["Mobile", "Logística", "Algoritmos"],
+    longDescription:
+      "Aplicación Android para recorridos con varias paradas. Pide a OSRM la matriz de tiempos de manejo entre todos los puntos, calcula el orden de visita con vecino más cercano y mejora 2-opt, y guía parada por parada, recalculando si te desviás. Funciona con datos abiertos, sin API keys.",
+    stack: ["Flutter", "Dart", "OpenStreetMap", "OSRM"],
+    features: [
+      "Orden óptimo de visita (TSP con extremos fijos)",
+      "Navegación con distancia a la próxima parada y recálculo al desviarse",
+      "Búsqueda de direcciones con Nominatim",
+      "Ubicaciones guardadas e historial de viajes"
+    ],
+    meta: [["Tipo", "App mobile / Logística"], ["Rol", "Desarrollo"], ["Estado", "Versión 1.3"], ["Año", "2026"]],
+    repoUrl: "https://github.com/Hutchy147/como-llego-",
+    images: [
+      "images/como-llego/hero.jpeg",
+      "images/como-llego/menu.jpeg",
+      "images/como-llego/marker.jpeg",
+      "images/como-llego/ruta.jpeg"
+    ],
+    captions: ["Mapa principal", "Menú y accesos rápidos", "Búsqueda y configuración de ruta", "Ruta optimizada en navegación"]
+  },
+  {
+    id: "sistema-ventas",
+    title: "Sistema de Ventas",
+    shortDescription: "API REST de ventas con stock, clientes y proveedores, transacciones y tests.",
+    tags: ["API", "Backend", "Tests"],
+    longDescription: [
+      "API REST para gestionar productos, stock, clientes, proveedores, categorías y ventas. Las ventas son atómicas: se valida el stock de todos los renglones antes de tocar nada, los importes se calculan con los precios de la base y cada renglón guarda el precio del momento.",
+      "Empezó como trabajo en equipo en ramas separadas. En 2026 lo reescribí para que todo encaje: SQLAlchemy 2, dinero en Decimal, errores en JSON y 21 tests en CI."
+    ],
+    stack: ["Python", "Flask", "SQLAlchemy", "MySQL", "pytest"],
+    features: [
+      "Ventas atómicas con SELECT … FOR UPDATE",
+      "Anular o editar una venta devuelve el stock",
+      "Filtros de productos y ventas",
+      "21 tests con GitHub Actions"
+    ],
+    repoUrl: "https://github.com/Hutchy147/repo-ventas",
+    images: ["images/sistema-ventas/hero.jpeg"]
+  },
+  {
     id: "franco-invader",
     title: "Franco Invader",
-    shortDescription: "Juego arcade inspirado en Space Invaders desarrollado desde cero con Pygame.",
-    tags: ["Juego", "Pygame"],
+    shortDescription: "Shooter arcade hecho con Pygame. Se juega en el navegador.",
+    tags: ["Juego", "Pygame", "Web"],
     longDescription:
-      "Franco Invader es un juego arcade 2D inspirado en el clásico Space Invaders, desarrollado utilizando Pygame. El proyecto explora mecánicas básicas de gameplay, manejo de sprites y detección de colisiones, junto con la implementación de lógica de enemigos y control del jugador en tiempo real.",
-    stack: ["Python", "Pygame"],
+      "Shooter arcade 2D al estilo de los clásicos de naves: oleadas de enemigos que disparan, jefes cada cinco niveles, mejoras para elegir, perfiles con récord y filtro CRT. Lo compilé a WebAssembly con pygbag para que se pueda jugar desde el navegador.",
+    stack: ["Python", "Pygame", "WebAssembly"],
+    features: [
+      "Patrones State, Strategy y Factory",
+      "Jefes, mejoras y dificultad progresiva",
+      "Versión web publicada con GitHub Actions"
+    ],
     repoUrl: "https://github.com/Hutchy147/franco_invader",
-    images: ["images/franco-invader/hero.jpeg"]
+    demoUrl: "https://hutchy147.github.io/franco_invader/",
+    demoLabel: "Jugar en el navegador",
+    images: ["images/franco-invader/hero.jpeg", "images/franco-invader/gameplay.gif", "images/franco-invader/boss.png"],
+    captions: ["Portada", "Gameplay", "Nivel jefe"]
+  },
+  {
+    id: "metin2-autofarm",
+    title: "Metin2 Monitor",
+    shortDescription: "Monitor de pantalla con visión por computadora y avisos por Telegram.",
+    tags: ["Automatización", "Visión por computadora"],
+    longDescription:
+      "Mi primera automatización. Captura la pantalla, detecta eventos del juego con template matching de OpenCV y avisa por un bot de Telegram, que además responde comandos. Incluye un automatizador de teclas con HUD. En la versión 2 lo reescribí para que funcione de verdad: el aviso por Telegram nunca había andado y el README cuenta por qué.",
+    stack: ["Python", "OpenCV", "Telegram Bot API", "Tkinter"],
+    features: [
+      "Detección de eventos con cooldown por evento",
+      "Bot de Telegram que solo responde a tu chat",
+      "Captura segura entre hilos y monitor que no se cae ante un error",
+      "Tests con capturas sintéticas"
+    ],
+    repoUrl: "https://github.com/Hutchy147/metin2-auto",
+    images: ["images/metin2-autofarm/hero.jpeg", "images/metin2-autofarm/hud-config.png"]
   },
   {
     id: "vinificacion",
     title: "Vinificación de vinos",
     shortDescription: "Sistema de trazabilidad y control del proceso productivo del vino para bodegas.",
-    tags: ["Backend", "API", "Trazabilidad"],
+    tags: ["Backend", "API", "Equipo"],
     longDescription:
-      "Vinificación de vinos es una plataforma backend orientada a la trazabilidad y control del ciclo productivo del vino, desde la recepción de materia prima hasta la exportación. La solución permite gestionar procesos, asegurar calidad y mantener registro de cada etapa logística y productiva dentro de la bodega.",
+      "Plataforma backend orientada a la trazabilidad del ciclo productivo del vino, desde la recepción de la materia prima hasta la exportación. Proyecto en equipo; el repositorio es de Tomás Muñoz.",
     stack: ["Python", "Flask", "MySQL"],
     repoUrl: "https://github.com/Toomasmg/vinificacion_api",
     images: ["images/vinificacion/hero.jpeg"]
@@ -771,50 +866,12 @@ const projects = [
     id: "impulsar",
     title: "Impulsar",
     shortDescription: "Plataforma web para promoción de emprendimientos y productos digitales.",
-    tags: ["Web", "Producto", "Marketplace"],
+    tags: ["Web", "Producto", "Equipo"],
     longDescription:
-      "Impulsar es una plataforma web diseñada para visibilizar emprendimientos y facilitar la promoción de productos. El proyecto busca brindar a emprendedores un espacio digital donde puedan presentar sus servicios, ampliar su alcance y potenciar sus ventas mediante una interfaz accesible y dinámica.",
+      "Impulsar es una plataforma web diseñada para visibilizar emprendimientos y facilitar la promoción de productos: un espacio donde los emprendedores presentan sus servicios y amplían su alcance. Proyecto en equipo.",
     stack: ["HTML", "CSS", "JavaScript", "Python", "MySQL"],
     repoUrl: "https://github.com/Franv-Dev/IMPULSAR",
     images: ["images/impulsar/hero.jpeg"]
-  },
-  {
-    id: "metin2-autofarm",
-    title: "Metin2 Autofarm",
-    shortDescription: "Script de automatización para farming en Metin2 mediante auto inputs.",
-    tags: ["Automatización", "Scripting", "Gaming"],
-    longDescription:
-      "Metin2 Autofarm es una herramienta de automatización desarrollada en Python que permite ejecutar secuencias de inputs para optimizar el proceso de farming dentro del juego Metin2. El proyecto explora scripting, control de eventos y automatización de tareas repetitivas para mejorar la eficiencia del usuario sin intervención manual constante.",
-    stack: ["Python", "Pandas", "Automatización"],
-    repoUrl: "https://github.com/Hutchy147/metin2-auto",
-    images: ["images/metin2-autofarm/hero.jpeg"]
-  },
-  {
-    id: "como-llego",
-    title: "¿Cómo llego?",
-    shortDescription: "Aplicación logística orientada a la optimización de rutas y tiempos de entrega.",
-    tags: ["Mobile", "Logística", "Rutas"],
-    longDescription:
-      "¿Cómo llego? es una aplicación enfocada en la gestión logística y optimización de rutas de entrega. El proyecto busca mejorar la eficiencia del transporte mediante el cálculo de trayectos y la reducción de tiempos de distribución, integrando desarrollo mobile con Flutter y lógica backend para la coordinación de entregas.",
-    stack: ["Flutter", "Dart", "Node.js", "Python", "Pandas"],
-    repoUrl: "https://github.com/Hutchy147/como-llego-",
-    images: [
-      "images/como-llego/hero.jpeg",
-      "images/como-llego/menu.jpeg",
-      "images/como-llego/marker.jpeg",
-      "images/como-llego/ruta.jpeg"
-    ]
-  },
-  {
-    id: "sistema-ventas",
-    title: "Sistema de Ventas",
-    shortDescription: "Sistema de administración de ventas desarrollado como API REST.",
-    tags: ["API", "CRUD", "MySQL"],
-    longDescription:
-      "Sistema de Ventas es una API REST desarrollada con Flask y MySQL orientada a la gestión modular de productos, clientes, proveedores, categorías y ventas. El proyecto fue trabajado de forma colaborativa, implementando cada módulo en ramas separadas, lo que permitió una arquitectura organizada y escalable junto a un flujo de desarrollo estructurado.",
-    stack: ["Flask", "Flask-SQLAlchemy", "MySQL", "PyMySQL", "Postman", "Git & GitHub"],
-    repoUrl: "https://github.com/Hutchy147/repo-ventas",
-    images: ["images/sistema-ventas/hero.jpeg"]
   }
 ];
 
@@ -833,6 +890,7 @@ const el = {
   mCap: document.getElementById("mCap"),
   thumbs: document.getElementById("thumbs"),
   repo: document.getElementById("repo"),
+  demo: document.getElementById("demo"),
   close: document.getElementById("close"),
   themeToggle: document.getElementById("themeToggle"),
   year: document.getElementById("year"),
@@ -915,14 +973,7 @@ function renderStack(list) {
 }
 function renderFeatures(project) {
   const section = el.mFeatures.closest(".m-features");
-  let list = project.features;
-  if ((!list || !list.length) && project.id === "como-llego") {
-    list = [
-      "Búsqueda de ubicación y visualización en mapa",
-      "Configuración de ruta y navegación",
-      "Acceso a ubicaciones guardadas e historial"
-    ];
-  }
+  const list = project.features;
   if (!list || !list.length) {
     section.hidden = true;
     el.mFeatures.innerHTML = "";
@@ -940,30 +991,14 @@ function renderFeatures(project) {
 }
 function renderMeta(project) {
   const section = el.mMeta.closest(".m-meta");
-  if (project.id !== "como-llego") {
-    section.hidden = true;
-    el.mMeta.innerHTML = "";
-    return;
-  }
-  const rows = [
-    ["Tipo", "App mobile / Logística"],
-    ["Rol", "Desarrollo (Flutter + backend)"],
-    ["Estado", "MVP"],
-    ["Año", "2026"]
-  ];
-  section.hidden = false;
+  const rows = project.meta || [];
+  section.hidden = !rows.length;
   el.mMeta.innerHTML = rows.map(([label, value]) => `<dt>${label}</dt><dd>${value}</dd>`).join("");
 }
 function captionForImage(projectId, src) {
-  if (projectId !== "como-llego" || !src) return "";
-  const file = src.split("/").pop().toLowerCase();
-  const map = {
-    "hero.jpeg": "Mapa principal",
-    "menu.jpeg": "Menú y accesos rápidos",
-    "marker.jpeg": "Marcador / acción principal",
-    "ruta.jpeg": "Ruta calculada"
-  };
-  return map[file] || "";
+  const project = projects.find((p) => p.id === projectId);
+  if (!project || !project.captions || !src) return "";
+  return project.captions[project.images.indexOf(src)] || "";
 }
 function renderGalleryCaption(projectId, src) {
   const cap = captionForImage(projectId, src);
@@ -1018,6 +1053,11 @@ function openModal(p, trigger) {
   renderMeta(p);
   renderThumbs(p.images, p.title, p.id);
   el.repo.href = p.repoUrl;
+  el.demo.hidden = !p.demoUrl;
+  el.demo.href = p.demoUrl || "#";
+  el.demo.textContent = p.demoLabel || "Ver demo";
+  el.repo.classList.toggle("pri", !p.demoUrl);
+  el.repo.classList.toggle("sec", !!p.demoUrl);
   el.overlay.classList.add("open");
   el.overlay.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
