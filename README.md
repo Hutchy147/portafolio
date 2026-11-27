@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.svg" alt="Portafolio de Mateo Gomez" width="100%"></p>
+<p align="center"><img src="docs/banner.svg" alt="Portafolio de Mateo Gómez" width="100%"></p>
 
 Mi portafolio: una sola página, sin frameworks, con los proyectos que hice y lo
 que resolví en cada uno.
